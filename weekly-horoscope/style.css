@@ -22,8 +22,37 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--sky); outline-o
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .header { border-bottom: 1px solid var(--line); }
 .nav { min-height: 4.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.brand { display: inline-block; font: 1.42rem/1 var(--serif); white-space: nowrap; letter-spacing: -.015em; }
-.brand > span:first-child, .brand-accent { color: var(--sky); }
+.brand {
+  display: inline-grid;
+  justify-items: start;
+  gap: .28rem;
+  padding-block: .35rem;
+  white-space: nowrap;
+}
+.brand-credit {
+  padding-inline-start: 1.12rem;
+  color: #bdece9;
+  font: 600 .77rem/1.2 "Rethink Sans", system-ui, sans-serif;
+  letter-spacing: .045em;
+}
+.brand-credit em { color: #ffda8e; font-style: normal; }
+.brand-title {
+  display: flex;
+  align-items: baseline;
+  gap: .34rem;
+  color: #e9fdf8;
+  font: 400 clamp(1.4rem, 2.45vw, 2rem)/1.05 var(--serif);
+  letter-spacing: -.055em;
+}
+.brand-spark { color: #ffda8e; font: .83em/1 "Segoe UI Symbol", "DejaVu Sans", sans-serif; }
+.brand-accent { color: #8bdfdc; }
+.brand-domain { margin-inline-start: .06rem; color: #b5e7ed; font-size: .61em; letter-spacing: -.025em; }
+.brand-glint { align-self: flex-start; color: #91ded9; font: .57em/1 "Segoe UI Symbol", "DejaVu Sans", sans-serif; }
+.brand:hover .brand-title { color: #fff; }
+.footer .brand-title { font-size: 1.45rem; }
+@media (max-width: 345px) {
+  .brand-title { font-size: 1.3rem; }
+}
 .nav nav { display: flex; gap: clamp(.85rem, 3vw, 2.6rem); font-size: .95rem; color: var(--muted); }
 .nav nav a:hover, .footer a:hover { color: var(--sky); }
 .hero {
