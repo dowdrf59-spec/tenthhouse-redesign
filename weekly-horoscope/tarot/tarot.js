@@ -79,6 +79,8 @@ function reveal(button, card) {
   button.setAttribute('aria-label', name);
   button.setAttribute('aria-disabled', 'true');
   const slot = spots[drawn];
+  slot.classList.remove('is-next');
+  slot.classList.add('is-revealed');
   const title = document.createElement('strong');
   const interpretation = document.createElement('p');
   const prompt = document.createElement('p');
@@ -97,6 +99,7 @@ function reveal(button, card) {
     summary.hidden = false;
     status.textContent = positions[drawn - 1] + ' card: ' + name + '. Your reading is ready below.';
   } else {
+    spots[drawn].classList.add('is-next');
     status.textContent = positions[drawn - 1] + ' card: ' + name + '. Choose a card for ' + positions[drawn] + '.';
   }
 }
@@ -110,6 +113,8 @@ function reset(order = shuffleCards()) {
     const placeholder = document.createElement('p');
     placeholder.textContent = placeholders[index];
     spot.replaceChildren(spot.querySelector('h3'), placeholder);
+    spot.classList.remove('is-revealed');
+    spot.classList.toggle('is-next', index === 0);
   }
   const buttons = order.map((card, index) => {
     const button = document.createElement('button');
