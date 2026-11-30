@@ -1,27 +1,51 @@
 const majorArcana = [
-  ['The Fool', '✦', 'A fresh start asks for curiosity and a willingness to learn as you go.'],
-  ['The Magician', '✴', 'Look at the skills and resources already within reach. One purposeful action can bring an idea closer to reality.'],
-  ['The High Priestess', '☾', 'Give yourself a quiet moment. There may be something you’ve sensed but haven’t had time to put into words.'],
-  ['The Empress', '❀', 'Notice what grows when you give it consistent care, including your own energy and attention.'],
-  ['The Emperor', '♜', 'A clear boundary or a practical structure can make the next decision easier.'],
-  ['The Hierophant', '✧', 'A tradition, mentor or shared practice may offer perspective. Consider which parts are worth keeping.'],
-  ['The Lovers', '♡', 'Ask whether your choices reflect what you value, especially when someone else is involved.'],
-  ['The Chariot', '➶', 'Progress calls for a direction. Gather scattered efforts around one goal you can pursue.'],
-  ['Strength', '∞', 'Patience and steady courage can carry you through a moment that tempts you to force the issue.'],
-  ['The Hermit', '✷', 'Step back long enough to hear your own thoughts. Clarity may arrive when there’s less noise.'],
-  ['Wheel of Fortune', '◉', 'Circumstances change. Notice what has shifted and where you still have room to act.'],
-  ['Justice', '⚖', 'Look carefully at the facts, the tradeoffs and who will be affected by your choice.'],
-  ['The Hanged Man', '◇', 'A pause can give you a different angle. Let the question sit before trying the same approach again.'],
-  ['Death', '❧', 'An ending can make space for change. Consider what has run its course and what you’re ready to release.'],
-  ['Temperance', '≈', 'Look for a pace you can sustain. Small adjustments may bring competing needs into balance.'],
-  ['The Devil', '⛓', 'Name a habit, obligation or fear that limits you. Seeing the pattern may reveal a choice you hadn’t noticed.'],
-  ['The Tower', 'ϟ', 'When an old structure stops holding up, focus on what you can rebuild on firmer ground.'],
-  ['The Star', '☆', 'Make time for what restores your confidence. A small act of care can help you see farther ahead.'],
-  ['The Moon', '☽', 'If the situation feels unclear, separate what you know from what you’re assuming. Give yourself time to learn more.'],
-  ['The Sun', '☉', 'Notice what feels clear, energizing or worth celebrating. Let that guide where you put your attention.'],
-  ['Judgement', '♢', 'Take an honest look at what you’ve learned. That perspective can help you choose what to carry forward.'],
-  ['The World', '◎', 'Give a completed chapter its due. What you learned from it can shape how you begin the next one.'],
+  ['The Fool', '✦', 'A fresh start asks for curiosity and a willingness to learn as you go.', 'starting fresh'],
+  ['The Magician', '✴', 'Look at the skills and resources already within reach. One purposeful action can bring an idea closer to reality.', 'using the tools you already have'],
+  ['The High Priestess', '☾', 'Give yourself a quiet moment. There may be something you’ve sensed but haven’t had time to put into words.', 'trusting what you sense'],
+  ['The Empress', '❀', 'Notice what grows when you give it consistent care, including your own energy and attention.', 'giving something room to grow'],
+  ['The Emperor', '♜', 'A clear boundary or a practical structure can make the next decision easier.', 'creating structure'],
+  ['The Hierophant', '✧', 'A tradition, mentor or shared practice may offer perspective. Consider which parts are worth keeping.', 'revisiting what you were taught'],
+  ['The Lovers', '♡', 'Ask whether your choices reflect what you value, especially when someone else is involved.', 'choosing in line with your values'],
+  ['The Chariot', '➶', 'Progress calls for a direction. Gather scattered efforts around one goal you can pursue.', 'committing to a direction'],
+  ['Strength', '∞', 'Patience and steady courage can carry you through a moment that tempts you to force the issue.', 'responding with patience'],
+  ['The Hermit', '✷', 'Step back long enough to hear your own thoughts. Clarity may arrive when there’s less noise.', 'making space for solitude'],
+  ['Wheel of Fortune', '◉', 'Circumstances change. Notice what has shifted and where you still have room to act.', 'adapting to change'],
+  ['Justice', '⚖', 'Look carefully at the facts, the tradeoffs and who will be affected by your choice.', 'weighing the facts fairly'],
+  ['The Hanged Man', '◇', 'A pause can give you a different angle. Let the question sit before trying the same approach again.', 'seeing it from another angle'],
+  ['Death', '❧', 'An ending can make space for change. Consider what has run its course and what you’re ready to release.', 'letting an old chapter end'],
+  ['Temperance', '≈', 'Look for a pace you can sustain. Small adjustments may bring competing needs into balance.', 'finding a sustainable balance'],
+  ['The Devil', '⛓', 'Name a habit, obligation or fear that limits you. Seeing the pattern may reveal a choice you hadn’t noticed.', 'noticing a limiting pattern'],
+  ['The Tower', 'ϟ', 'When an old structure stops holding up, focus on what you can rebuild on firmer ground.', 'rebuilding after disruption'],
+  ['The Star', '☆', 'Make time for what restores your confidence. A small act of care can help you see farther ahead.', 'renewing hope'],
+  ['The Moon', '☽', 'If the situation feels unclear, separate what you know from what you’re assuming. Give yourself time to learn more.', 'making room for uncertainty'],
+  ['The Sun', '☉', 'Notice what feels clear, energizing or worth celebrating. Let that guide where you put your attention.', 'following what feels clear'],
+  ['Judgement', '♢', 'Take an honest look at what you’ve learned. That perspective can help you choose what to carry forward.', 'learning from what has passed'],
+  ['The World', '◎', 'Give a completed chapter its due. What you learned from it can shape how you begin the next one.', 'recognizing what is complete'],
 ];
+
+const decks = {
+  rohrig: ['Röhrig', '✷', 'Look at what’s changing and how you’re responding to it.',
+    'Where could you respond differently the next time this pattern shows up?'],
+  mythic: ['Mythic', '♜', 'Read the spread as a story with a turning point.',
+    'If this were a turning point in your story, what would you do in the next scene?'],
+  rider: ['Rider', '✦', 'Start with a practical question about the situation you’re facing.',
+    'What is one small thing you can do this week to put the reading into practice?'],
+  psychic: ['Psychic', '☾', 'Pay attention to which parts of the reading feel familiar or surprising.',
+    'Which part of this spread resonates most, and what real experience might explain that?'],
+  'art-deco': ['Art Deco', '◇', 'Look for a useful pattern among the three cards.',
+    'Which expectation, boundary, or habit could you simplify?'],
+  fortune: ['Fortune', '◎', 'Look for choices and opportunities you can explore.',
+    'Which opportunity could you test on a small scale before making a larger commitment?'],
+};
+const deckPicker = document.querySelector('#deck-picker');
+const deckOptions = document.querySelector('#deck-options');
+const deckGuide = document.querySelector('#deck-guide');
+const originalDeck = document.querySelector('#original-deck');
+const summary = document.querySelector('#spread-summary');
+const spreadStory = document.querySelector('#spread-story');
+const spreadQuestion = document.querySelector('#spread-question');
+let activeDeck = 'rider';
+const revealed = [];
 
 const positions = ['Past', 'Present', 'Possible direction'];
 const prompts = [
@@ -48,6 +72,7 @@ function shuffleCards() {
 function reveal(button, card) {
   if (button.getAttribute('aria-disabled') === 'true' || drawn === positions.length) return;
   const [name, symbol, meaning] = card;
+  revealed.push(card);
   button.classList.add('is-flipped');
   button.setAttribute('aria-label', name);
   button.setAttribute('aria-disabled', 'true');
@@ -64,6 +89,10 @@ function reveal(button, card) {
   if (drawn === positions.length) {
     for (const cardButton of deck.querySelectorAll('button')) cardButton.setAttribute('aria-disabled', 'true');
     shuffleButton.textContent = 'Start a new reading';
+    const [past, present, direction] = revealed;
+    spreadStory.textContent = `${past[0]} frames the past around ${past[3]}. ${present[0]} shifts attention to ${present[3]}. In light of that shift, ${direction[0]} offers a possible next step: ${direction[3]}.`;
+    spreadQuestion.textContent = decks[activeDeck][3];
+    summary.hidden = false;
     status.textContent = positions[drawn - 1] + ' card: ' + name + '. Your reading is ready below.';
   } else {
     status.textContent = positions[drawn - 1] + ' card: ' + name + '. Choose a card for ' + positions[drawn] + '.';
@@ -72,6 +101,8 @@ function reveal(button, card) {
 
 function reset() {
   drawn = 0;
+  revealed.length = 0;
+  summary.hidden = true;
   for (const [index, spot] of spots.entries()) {
     const placeholder = document.createElement('p');
     placeholder.textContent = placeholders[index];
@@ -83,6 +114,7 @@ function reset() {
     button.className = 'tarot-card';
     button.setAttribute('aria-label', 'Flip card ' + (index + 1));
     button.innerHTML = '<span class="tarot-card-inner" aria-hidden="true"><span class="tarot-back">✷</span><span class="tarot-face"><span></span><small></small></span></span>';
+    button.querySelector('.tarot-back').textContent = decks[activeDeck][1];
     button.querySelector('.tarot-face span').textContent = card[1];
     button.querySelector('small').textContent = card[0];
     button.addEventListener('click', () => reveal(button, card));
@@ -97,5 +129,34 @@ shuffleButton.addEventListener('click', () => {
   reset();
   status.textContent = 'Deck shuffled. Choose a card for the Past position.';
 });
+for (const [key, [name, symbol]] of Object.entries(decks)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'deck-option';
+  button.dataset.deck = key;
+  button.setAttribute('aria-pressed', 'false');
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = symbol;
+  button.append(icon, name);
+  button.addEventListener('click', () => {
+    if (activeDeck !== key) selectDeck(key);
+  });
+  deckOptions.append(button);
+}
+
+function selectDeck(key) {
+  activeDeck = key;
+  document.body.dataset.deck = key;
+  for (const button of deckOptions.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.deck === key));
+  }
+  deckGuide.textContent = decks[key][2];
+  originalDeck.href = 'https://weeklyhoroscope.com/tarot/tarot-select-reading.php?d=' + key;
+  reset();
+  status.textContent = decks[key][0] + ' deck ready. Choose a card for the Past position.';
+}
+
+deckPicker.hidden = false;
 shuffleButton.hidden = false;
-reset();
+selectDeck(activeDeck);

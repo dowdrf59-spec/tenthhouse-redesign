@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Rethink+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=heritage-masthead">
-<link rel="stylesheet" href="tarot.css">
+<link rel="stylesheet" href="tarot.css?v=deck-index">
 </head>
 <body>
 <a class="skip" href="#deck">Skip to the deck</a>
@@ -32,6 +32,12 @@
     </div>
   </section>
   <section class="wrap tarot-table" id="deck" aria-labelledby="deck-title">
+    <fieldset class="deck-picker" id="deck-picker" hidden>
+      <legend>Choose a deck</legend>
+      <div id="deck-options" class="deck-options"></div>
+      <p id="deck-guide"></p>
+      <p class="deck-source">Preview card designs use the shared Major Arcana. <a id="original-deck" href="https://weeklyhoroscope.com/tarot/index.php">Open this deck on Weekly Horoscope</a>.</p>
+    </fieldset>
     <div class="tarot-deck-heading">
       <div><h2 id="deck-title">Choose your cards</h2><p id="draw-status" role="status">Choose a card for the Past position.</p></div>
       <button id="shuffle" class="tarot-shuffle" type="button" hidden>Shuffle deck</button>
@@ -45,10 +51,15 @@
         <li><h3>Present</h3><p>What deserves your attention now.</p></li>
         <li><h3>Possible direction</h3><p>What you might try next.</p></li>
       </ol>
+      <div id="spread-summary" class="spread-summary" hidden>
+        <h3>How the cards fit together</h3>
+        <p id="spread-story"></p>
+        <p id="spread-question"></p>
+      </div>
       <p class="tarot-note">Use the reading as a prompt for reflection. For a written reading, visit <a href="https://weeklyhoroscope.com/features/daily-tarot.php">Pam’s Daily Tarot</a>.</p>
     </section>
   </section>
 </main>
-<script src="tarot.js" defer></script>
+<script src="tarot.js?v=deck-index" defer></script>
 </body>
 </html>

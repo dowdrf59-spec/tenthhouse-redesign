@@ -45,3 +45,62 @@
 }
 @media (max-width: 390px) { .tarot-deck { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .tarot-card-inner, .tarot-back { transition: none; } }
+
+.deck-picker { margin: 0 0 2.4rem; padding: 0; border: 0; }
+.deck-picker legend { margin-bottom: .85rem; padding: 0; font: clamp(1.65rem, 3.7vw, 2.55rem)/1.1 var(--serif); }
+.deck-options { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .6rem; }
+.deck-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .65rem .45rem;
+  border: 1px solid #7695ba;
+  border-radius: .6rem;
+  background: #203e65;
+  color: #eef6ff;
+  cursor: pointer;
+}
+.deck-option span { color: #ffe3aa; }
+.deck-option[aria-pressed="true"] { background: #edf7ff; border-color: #edf7ff; color: #1a3358; font-weight: 700; }
+.deck-option[aria-pressed="true"] span { color: #795b2d; }
+#deck-guide { margin-top: .7rem; color: #eff6ff; }
+.deck-source { margin-top: .45rem; color: #c7def8; font-size: .9rem; }
+.deck-source a { text-decoration: underline; text-underline-offset: .2em; }
+.tarot-back {
+  border-color: var(--deck-edge, #7797bb);
+  background: var(--deck-back, radial-gradient(ellipse closest-side, #536294, #30385d 55%, #202d53));
+  color: var(--deck-ink, #ffe3aa);
+  box-shadow: inset 0 0 0 .28rem var(--deck-base, #202d53), inset 0 0 0 .33rem var(--deck-edge, #8f91ae);
+}
+.tarot-card:not([aria-disabled="true"]):is(:hover,:focus-visible) .tarot-back {
+  background: var(--deck-back, radial-gradient(ellipse closest-side, #536294, #30385d 55%, #202d53));
+  border-color: var(--deck-ink, #ffe3aa);
+  filter: brightness(1.18);
+}
+.tarot-face { background: radial-gradient(ellipse at top, #fff, var(--deck-paper, #f7e9cd)); }
+body[data-deck="rohrig"] {
+  --deck-base: #472045; --deck-edge: #d295ba; --deck-ink: #ffd2e0; --deck-paper: #f4dee9;
+  --deck-back: conic-gradient(from 45deg, #542857, #291831, #6c375d, #291831, #542857);
+}
+body[data-deck="mythic"] {
+  --deck-base: #47301d; --deck-edge: #cc9a6c; --deck-ink: #ffdab0; --deck-paper: #f5e3cd;
+  --deck-back: repeating-linear-gradient(135deg, #6b4530 0 12px, #4a321f 12px 24px);
+}
+body[data-deck="psychic"] {
+  --deck-base: #2b2861; --deck-edge: #b3a2df; --deck-ink: #e5d7ff; --deck-paper: #eee6fb;
+  --deck-back: radial-gradient(ellipse at 55% 35%, #7766a9, #373268 52%, #21234c);
+}
+body[data-deck="art-deco"] {
+  --deck-base: #182f34; --deck-edge: #c6a86f; --deck-ink: #ffe0a0; --deck-paper: #e1f0e9;
+  --deck-back: repeating-conic-gradient(from 15deg at 50% 90%, #234549 0 11deg, #173438 11deg 22deg);
+}
+body[data-deck="fortune"] {
+  --deck-base: #172f28; --deck-edge: #93b6a1; --deck-ink: #e0f4bf; --deck-paper: #e8efce;
+  --deck-back: repeating-radial-gradient(circle, #315947 0 8px, #254837 8px 14px);
+}
+.spread-summary { border-left: 3px solid #ffda8e; background: #203e65; padding: 1rem 1.2rem; margin: 1.4rem 0; border-radius: .3rem; }
+.spread-summary h3 { margin: 0 0 .55rem; color: #ffe3aa; font: 1.65rem/1.15 var(--serif); }
+.spread-summary p + p { margin-top: .55rem; color: #c7def8; }
+@media (max-width: 720px) { .deck-options { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 340px) { .deck-options { grid-template-columns: repeat(2, minmax(0,1fr)); } }
