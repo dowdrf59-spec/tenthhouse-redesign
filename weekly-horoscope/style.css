@@ -58,12 +58,12 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: .96; }
 .switch button { padding: .6rem 1rem; border-radius: 2rem; border: 0; background: transparent; color: #345879; cursor: pointer; font-weight: 600; }
 .switch button[aria-pressed="true"] { background: #245d93; color: #fff; }
 .zodiac { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); list-style: none; padding: 0; gap: .75rem; margin: 1.75rem 0 0; }
-.sign { --sign: #98502e; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 9.5rem; justify-content: center; padding: .75rem .35rem; border-radius: .7rem; border: 1px solid #b9d4ea; background: linear-gradient(155deg, #fff, var(--panel)); transition: transform .18s ease, border-color .18s ease; }
+.sign { --sign: #235d98; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 9.5rem; justify-content: center; padding: .75rem .35rem; border-radius: .7rem; border: 1px solid #b9d4ea; background: linear-gradient(155deg, #f3faff, #d2eaff); transition: transform .18s ease, border-color .18s ease; }
 .sign:hover { transform: translateY(-3px); border-color: var(--sign); box-shadow: 0 .5rem 1.5rem #17497d24; }
-.sign.earth { --sign: #39705e; }
-.sign.air { --sign: #625394; }
-.sign.water { --sign: #256d9a; }
-.glyph { color: var(--sign); font: 2rem/1.2 "DejaVu Sans", "Segoe UI Symbol", sans-serif; margin-bottom: .4rem; }
+.sign.earth { --sign: #286c93; }
+.sign.air { --sign: #405ba1; }
+.sign.water { --sign: #17648d; }
+.glyph { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #d7ebff; border: 1px solid #b4d4f2; color: var(--sign); font: 1.85rem/1 "DejaVu Sans", "Segoe UI Symbol", sans-serif; margin-bottom: .45rem; }
 .sign strong { font: clamp(1rem, 1.65vw, 1.45rem)/1.15 var(--serif); }
 .dates { color: #486987; font-size: .82rem; margin-top: .3rem; }
 .features { background: linear-gradient(125deg, #153457, #1d507c); padding-block: clamp(3rem, 7vw, 5rem); border-block: 1px solid var(--line); }
