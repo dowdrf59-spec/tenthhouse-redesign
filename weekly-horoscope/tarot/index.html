@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#132e54">
+<title>Interactive Tarot Deck | Weekly Horoscope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Rethink+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=heritage-masthead">
+<link rel="stylesheet" href="tarot.css">
+</head>
+<body>
+<a class="skip" href="#deck">Skip to the deck</a>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="Weekly Horoscope home, by daniel Whelland dowd">
+      <span class="brand-credit" aria-hidden="true">daniel <em>“whelland”</em> dowd’s</span>
+      <span class="brand-title" aria-hidden="true"><span class="brand-spark">✦</span><span>Weekly <span class="brand-accent">Horoscope<span class="brand-domain">.com</span></span></span><span class="brand-glint">✧</span></span>
+    </a>
+    <nav aria-label="Main navigation"><a href="../#signs">Horoscopes</a><a href="../#astrology">Astrology</a><a href="./" aria-current="page">Tarot</a></nav>
+  </div>
+</header>
+<main>
+  <section class="tarot-hero">
+    <div class="wrap">
+      <p class="kicker">MAJOR ARCANA</p>
+      <h1>Three-card tarot</h1>
+      <p class="intro">Think of something you’d like to reflect on. Pick three cards from the deck to explore your past, present, and a possible way forward.</p>
+    </div>
+  </section>
+  <section class="wrap tarot-table" id="deck" aria-labelledby="deck-title">
+    <div class="tarot-deck-heading">
+      <div><h2 id="deck-title">Choose your cards</h2><p id="draw-status" role="status">Choose a card for the Past position.</p></div>
+      <button id="shuffle" class="tarot-shuffle" type="button" hidden>Shuffle deck</button>
+    </div>
+    <div id="cards" class="tarot-deck" role="group" aria-label="Tarot cards"></div>
+    <noscript><p>Enable JavaScript to use this deck. You can also visit <a href="https://weeklyhoroscope.com/features/daily-tarot.php">Pam’s Daily Tarot</a>.</p></noscript>
+    <section class="spread" aria-labelledby="spread-title">
+      <h2 id="spread-title">Your reading</h2>
+      <ol id="reading" class="tarot-reading">
+        <li><h3>Past</h3><p>What shaped the situation.</p></li>
+        <li><h3>Present</h3><p>What deserves your attention now.</p></li>
+        <li><h3>Possible direction</h3><p>What you might try next.</p></li>
+      </ol>
+      <p class="tarot-note">Use the reading as a prompt for reflection. For a written reading, visit <a href="https://weeklyhoroscope.com/features/daily-tarot.php">Pam’s Daily Tarot</a>.</p>
+    </section>
+  </section>
+</main>
+<script src="tarot.js" defer></script>
+</body>
+</html>
