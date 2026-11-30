@@ -65,30 +65,23 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: .96; }
 .sign.air { --glyph-color: #684397; --sign-shade: #4b346e; }
 .sign.water { --glyph-color: #205f99; --sign-shade: #204f7c; }
 
-.signs:has([data-period="weekly"][aria-pressed="true"]) .sign.cardinal { --sign-shade: #76293a; }
-.signs:has([data-period="weekly"][aria-pressed="true"]) .sign.fixed { --sign-shade: #1c503f; }
-.signs:has([data-period="weekly"][aria-pressed="true"]) .sign.mutable { --sign-shade: #204f7c; }
+.signs:has([data-period="weekly"][aria-pressed="true"]) .sign.cardinal { --glyph-color: #a33242; --sign-shade: #76293a; }
+.signs:has([data-period="weekly"][aria-pressed="true"]) .sign.fixed { --glyph-color: #236448; --sign-shade: #1c503f; }
+.signs:has([data-period="weekly"][aria-pressed="true"]) .sign.mutable { --glyph-color: #205f99; --sign-shade: #204f7c; }
 .glyph { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background-color: #fff; border: 1px solid #b9d4ea; color: var(--glyph-color); font: 1.85rem/1 "DejaVu Sans", "Segoe UI Symbol", sans-serif; margin-bottom: .45rem; transition: background-color .25s ease, color .25s ease, border-color .18s ease; }
 .sign strong { font: clamp(1rem, 1.65vw, 1.45rem)/1.15 var(--serif); }
 .dates { color: #486987; font-size: .82rem; margin-top: .3rem; }
 
-.signs:has([data-period="weekly"][aria-pressed="true"]) .sign,
 .sign:is(:hover, :focus-visible, :active) {
   color: #fff;
   border-color: var(--sign-shade);
   background-color: var(--sign-shade);
 }
-.signs:has([data-period="weekly"][aria-pressed="true"]) .sign:is(:hover, :focus-visible, :active) {
-  border-color: #eef6ff;
-  background-color: color-mix(in srgb, var(--sign-shade) 85%, #0b1830);
-}
-.signs:has([data-period="weekly"][aria-pressed="true"]) .glyph,
 .sign:is(:hover, :focus-visible, :active) .glyph {
   background-color: #ffffff18;
   border-color: #ffffff75;
   color: #fff;
 }
-.signs:has([data-period="weekly"][aria-pressed="true"]) .dates,
 .sign:is(:hover, :focus-visible, :active) .dates { color: #edf4ff; }
 .features { background: linear-gradient(125deg, #153457, #1d507c); padding-block: clamp(3rem, 7vw, 5rem); border-block: 1px solid var(--line); }
 .features-layout { display: grid; grid-template-columns: .88fr 1.12fr; gap: 3rem; }
