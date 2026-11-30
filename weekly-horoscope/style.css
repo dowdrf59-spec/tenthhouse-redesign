@@ -58,7 +58,7 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: .96; }
 .switch button { padding: .6rem 1rem; border-radius: 2rem; border: 0; background: transparent; color: #345879; cursor: pointer; font-weight: 600; }
 .switch button[aria-pressed="true"] { background: #245d93; color: #fff; }
 .zodiac { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); list-style: none; padding: 0; gap: .75rem; margin: 1.75rem 0 0; }
-.sign { --sign: #235d98; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 9.5rem; justify-content: center; padding: .75rem .35rem; border-radius: .7rem; border: 1px solid #b9d4ea; background: linear-gradient(155deg, #f3faff, #d2eaff); transition: transform .18s ease, border-color .18s ease; }
+.sign { --sign: #235d98; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 9.5rem; justify-content: center; padding: .75rem .35rem; border-radius: .7rem; border: 1px solid #b9d4ea; background: linear-gradient(155deg, #f3faff, #d2eaff); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .sign:hover { transform: translateY(-3px); border-color: var(--sign); box-shadow: 0 .5rem 1.5rem #17497d24; }
 .sign.earth { --sign: #286c93; }
 .sign.air { --sign: #405ba1; }
@@ -66,6 +66,25 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: .96; }
 .glyph { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #d7ebff; border: 1px solid #b4d4f2; color: var(--sign); font: 1.85rem/1 "DejaVu Sans", "Segoe UI Symbol", sans-serif; margin-bottom: .45rem; }
 .sign strong { font: clamp(1rem, 1.65vw, 1.45rem)/1.15 var(--serif); }
 .dates { color: #486987; font-size: .82rem; margin-top: .3rem; }
+
+.signs:has([data-period="weekly"][aria-pressed="true"]) .sign,
+.sign:is(:hover, :focus-visible, :active) {
+  --sign: #a8ddff;
+  color: #f6fbff;
+  border-color: #548bc0;
+  background: linear-gradient(155deg, #245583, #132e54);
+}
+.signs:has([data-period="weekly"][aria-pressed="true"]) .sign:is(:hover, :focus-visible, :active) {
+  border-color: #a8ddff;
+  background: #102743;
+}
+.signs:has([data-period="weekly"][aria-pressed="true"]) .glyph,
+.sign:is(:hover, :focus-visible, :active) .glyph {
+  background: #193d65;
+  border-color: #548bc0;
+}
+.signs:has([data-period="weekly"][aria-pressed="true"]) .dates,
+.sign:is(:hover, :focus-visible, :active) .dates { color: #c4daee; }
 .features { background: linear-gradient(125deg, #153457, #1d507c); padding-block: clamp(3rem, 7vw, 5rem); border-block: 1px solid var(--line); }
 .features-layout { display: grid; grid-template-columns: .88fr 1.12fr; gap: 3rem; }
 .features p { max-width: 31ch; }
