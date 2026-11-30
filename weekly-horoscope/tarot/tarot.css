@@ -104,3 +104,38 @@ body[data-deck="fortune"] {
 .spread-summary p + p { margin-top: .55rem; color: #c7def8; }
 @media (max-width: 720px) { .deck-options { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 @media (max-width: 340px) { .deck-options { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+.tarot-deck.is-shuffling { isolation: isolate; }
+.tarot-deck.is-shuffling .tarot-card { position: relative; z-index: 1; cursor: wait; }
+.tarot-deck.is-shuffling .tarot-card[aria-disabled="true"] { opacity: 1; }
+.tarot-deck.is-shuffling .tarot-card-inner { transform: none; transition: none; }
+.tarot-shuffle[aria-disabled="true"] { cursor: wait; }
+
+/* The six original illustrations share one tightly packed image. */
+[data-deck="rohrig"] { --art-x: 0%; --art-y: 0%; }
+[data-deck="mythic"] { --art-x: 50%; --art-y: 0%; }
+[data-deck="rider"] { --art-x: 100%; --art-y: 0%; }
+[data-deck="psychic"] { --art-x: 0%; --art-y: 100%; }
+[data-deck="art-deco"] { --art-x: 50%; --art-y: 100%; }
+[data-deck="fortune"] { --art-x: 100%; --art-y: 100%; }
+.deck-option {
+  flex-direction: column;
+  justify-content: start;
+  padding: .75rem .4rem;
+  text-align: center;
+  font-size: .9rem;
+  line-height: 1.25;
+}
+.deck-thumbnail { position: relative; display: grid; place-items: center; width: 2.65rem; aspect-ratio: 2 / 3; font-size: 1.4rem; border-radius: .25rem; background-color: #203e65; overflow: hidden; }
+.deck-thumbnail::after, .tarot-back::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background-image: url(deck-art.webp);
+  background-position: var(--art-x) var(--art-y);
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.tarot-back::after { inset: 15% 15%; border-radius: .28rem; }

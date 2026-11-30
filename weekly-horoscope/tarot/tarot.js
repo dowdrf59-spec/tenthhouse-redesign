@@ -59,9 +59,11 @@ const status = document.querySelector('#draw-status');
 const spots = [...document.querySelectorAll('#reading li')];
 const placeholders = spots.map(spot => spot.querySelector('p').textContent);
 let drawn = 0;
+let shuffling = false;
+let cardOrder = [];
 
-function shuffleCards() {
-  const cards = [...majorArcana];
+function shuffleCards(source = majorArcana) {
+  const cards = [...source];
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -70,7 +72,7 @@ function shuffleCards() {
 }
 
 function reveal(button, card) {
-  if (button.getAttribute('aria-disabled') === 'true' || drawn === positions.length) return;
+  if (shuffling || button.getAttribute('aria-disabled') === 'true' || drawn === positions.length) return;
   const [name, symbol, meaning] = card;
   revealed.push(card);
   button.classList.add('is-flipped');
@@ -99,7 +101,8 @@ function reveal(button, card) {
   }
 }
 
-function reset() {
+function reset(order = shuffleCards()) {
+  cardOrder = order;
   drawn = 0;
   revealed.length = 0;
   summary.hidden = true;
@@ -108,7 +111,7 @@ function reset() {
     placeholder.textContent = placeholders[index];
     spot.replaceChildren(spot.querySelector('h3'), placeholder);
   }
-  const buttons = shuffleCards().map((card, index) => {
+  const buttons = order.map((card, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tarot-card';
@@ -125,9 +128,45 @@ function reset() {
   status.textContent = 'Choose a card for the Past position.';
 }
 
-shuffleButton.addEventListener('click', () => {
-  reset();
-  status.textContent = 'Deck shuffled. Choose a card for the Past position.';
+shuffleButton.addEventListener('click', async () => {
+  if (shuffling) return;
+  const nextOrder = shuffleCards(cardOrder);
+  const buttons = [...deck.querySelectorAll('button')];
+  shuffling = true;
+  status.textContent = 'Shuffling the deck…';
+  deck.setAttribute('aria-busy', 'true');
+  shuffleButton.setAttribute('aria-disabled', 'true');
+  deck.classList.add('is-shuffling');
+
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof buttons[0]?.animate === 'function') {
+      const slots = buttons.map(button => button.getBoundingClientRect());
+      const positions = new Map(nextOrder.map((card, index) => [card, index]));
+      const table = deck.getBoundingClientRect();
+
+      for (const button of buttons) button.classList.remove('is-flipped');
+      const animations = buttons.map((button, index) => {
+        const start = slots[index];
+        const end = slots[positions.get(cardOrder[index])];
+        const inwardX = (table.left + table.width / 2 - start.left - start.width / 2) * .48;
+        const inwardY = (table.top + table.height / 2 - start.top - start.height / 2) * .48;
+        const tilt = index % 2 === 0 ? -14 : 14;
+        return button.animate([
+          { transform: 'translate(0, 0) rotate(0)' },
+          { transform: `translate(${inwardX}px, ${inwardY}px) rotate(${tilt}deg) scale(.91)`, offset: .46 },
+          { transform: `translate(${end.left - start.left}px, ${end.top - start.top}px) rotate(0)` },
+        ], { duration: 680, delay: (index % 7) * 18, easing: 'ease-in-out', fill: 'both' });
+      });
+      await Promise.allSettled(animations.map(animation => animation.finished));
+    }
+  } finally {
+    reset(nextOrder);
+    deck.classList.remove('is-shuffling');
+    deck.removeAttribute('aria-busy');
+    shuffleButton.removeAttribute('aria-disabled');
+    shuffling = false;
+    status.textContent = 'Deck shuffled. Choose a card for the Past position.';
+  }
 });
 for (const [key, [name, symbol]] of Object.entries(decks)) {
   const button = document.createElement('button');
@@ -138,9 +177,10 @@ for (const [key, [name, symbol]] of Object.entries(decks)) {
   const icon = document.createElement('span');
   icon.setAttribute('aria-hidden', 'true');
   icon.textContent = symbol;
+  icon.className = 'deck-thumbnail';
   button.append(icon, name);
   button.addEventListener('click', () => {
-    if (activeDeck !== key) selectDeck(key);
+    if (!shuffling && activeDeck !== key) selectDeck(key);
   });
   deckOptions.append(button);
 }
@@ -153,6 +193,7 @@ function selectDeck(key) {
   }
   deckGuide.textContent = decks[key][2];
   originalDeck.href = 'https://weeklyhoroscope.com/tarot/tarot-select-reading.php?d=' + key;
+  originalDeck.textContent = 'Open the original ' + decks[key][0] + ' deck';
   reset();
   status.textContent = decks[key][0] + ' deck ready. Choose a card for the Past position.';
 }
