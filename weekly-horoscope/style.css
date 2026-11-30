@@ -149,3 +149,53 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: .96; }
   .reading-layout { grid-template-columns: 1fr; }
   .reading-hero { background-position: center, 68% center; }
 }
+
+/* Sign colors carry through the shared reading layout. */
+.reading-page {
+  --reading-accent: #a8ddff;
+  --reading-link: #245d93;
+  --reading-wash: #c5e7ff;
+  --reading-paper: #ecf6fe;
+  --reading-night: #132e54;
+  --reading-mid: #285b8a;
+}
+.reading-fire {
+  --reading-accent: #ffc0c6;
+  --reading-link: #872f44;
+  --reading-wash: #f4d4da;
+  --reading-paper: #fff2f4;
+  --reading-night: #4a2437;
+  --reading-mid: #864253;
+}
+.reading-earth {
+  --reading-accent: #b9ebc9;
+  --reading-link: #256247;
+  --reading-wash: #cdebd8;
+  --reading-paper: #edf8f1;
+  --reading-night: #183e38;
+  --reading-mid: #3c705b;
+}
+.reading-air {
+  --reading-accent: #e4ccff;
+  --reading-link: #61418d;
+  --reading-wash: #ebd9ff;
+  --reading-paper: #f7f1ff;
+  --reading-night: #362b55;
+  --reading-mid: #654d88;
+}
+.reading-page .hero {
+  background-color: var(--reading-mid);
+  background-image: linear-gradient(100deg, var(--reading-night) 5%, color-mix(in srgb, var(--reading-night) 88%, transparent) 42%, transparent 100%), url(moon-portrait.webp);
+}
+.reading-page .hero .kicker, .reading-page .hero h1 em { color: var(--reading-accent); }
+.reading-page .reading-section { background: radial-gradient(ellipse at top right, var(--reading-wash), transparent 66%), var(--reading-paper); }
+.reading-page .reading-article, .reading-page .reading-links { border-color: var(--reading-wash); background: #fff; }
+.reading-page .reading-article blockquote { border-left-color: var(--reading-link); color: var(--reading-link); }
+.reading-page .reading-signoff, .reading-page .reading-links a { color: var(--reading-link); }
+.reading-page .reading-links .reading-primary { background: var(--reading-link); color: #fff; }
+.reading-page .reading-links a:focus-visible { outline-color: var(--reading-link); }
+@media (max-width: 650px) {
+  .reading-page .hero {
+    background-image: linear-gradient(100deg, var(--reading-night) 5%, color-mix(in srgb, var(--reading-night) 63%, transparent) 100%), url(moon-portrait.webp);
+  }
+}
