@@ -119,3 +119,35 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: .96; }
   .sign { transition: none; }
   .sign:hover { transform: none; }
 }
+
+.reading-hero .hero-content { min-height: clamp(24rem, 36vw, 32rem); }
+.reading-hero h1 { font-size: clamp(2.9rem, 7vw, 6.15rem); }
+.reading-section {
+  --reading-ink: #142f51;
+  --reading-muted: #3d5f80;
+  color: var(--reading-ink);
+  background: radial-gradient(ellipse at top right, #c5e7ff, transparent 66%), #ecf6fe;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  color-scheme: light;
+}
+.reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.reading-article, .reading-links { border: 1px solid #b9d4ea; border-radius: 1rem; background: #f6fbff; padding: clamp(1.35rem, 4vw, 3.25rem); }
+.reading-article h2 { font-size: clamp(1.9rem, 4vw, 3.35rem); line-height: 1.08; margin-bottom: .8rem; }
+.reading-article p { max-width: 66ch; line-height: 1.7; }
+.reading-kicker { color: var(--reading-muted); font-weight: 700; font-size: .85rem; margin-bottom: .65rem; }
+.reading-article blockquote { margin: 1rem 0; border-left: 3px solid #639aca; padding: .45rem 0 .45rem 1rem; color: #245d93; font: 1.3rem/1.35 var(--serif); }
+.reading-article p + h2 { margin-top: 1.8rem; }
+.reading-article .reading-signoff { margin-top: 1.7rem; color: #245d93; padding-top: 1rem; border-top: 1px solid #b9d4ea; }
+.reading-signoff span { color: var(--reading-muted); }
+.reading-links { padding: 1.4rem; }
+.reading-links h2 { font-size: 1.85rem; line-height: 1.1; }
+.reading-links p { margin: .7rem 0 1rem; color: var(--reading-muted); }
+.reading-links a { display: block; font-weight: 700; color: #245d93; }
+.reading-links a + a { margin-top: .8rem; }
+.reading-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.reading-links a:focus-visible { outline-color: #175b91; }
+.reading-links .reading-primary { display: inline-block; border-radius: .55rem; background: #245d93; color: #fff; padding: .65rem .9rem; }
+@media (max-width: 720px) {
+  .reading-layout { grid-template-columns: 1fr; }
+  .reading-hero { background-position: center, 68% center; }
+}

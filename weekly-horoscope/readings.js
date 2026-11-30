@@ -15,7 +15,8 @@ switcher.addEventListener('click', (event) => {
   }
   for (const sign of signs) {
     const name = sign.querySelector('strong').textContent;
-    sign.href = `https://weeklyhoroscope.com/horoscopes/${period}-horoscope-${sign.dataset.sign}.php`;
+    const original = `https://weeklyhoroscope.com/horoscopes/${period}-horoscope-${sign.dataset.sign}.php`;
+    sign.href = period === 'daily' && sign.dataset.dailyHref ? sign.dataset.dailyHref : original;
     sign.setAttribute('aria-label', `${name} ${period} horoscope`);
   }
   readingHelp.textContent = `Select a sign to open its ${period} reading.`;
