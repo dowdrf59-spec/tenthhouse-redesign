@@ -1,0 +1,3 @@
+# Advertising and shop design preview
+
+Based on main 082a090400754aee2ab67716c4b691ac7c5af5a8. Adds one responsive example banner to the homepage and interactive tools, a sidebar rectangle and sign-specific shop referral on all twelve reading pages, a six-product concept shop with zodiac variants, category filters and a local demo bag. No production ad network, tracking, payment, fulfillment or PHP integration is configured. All prices, product photography and availability are illustrative. Review layout, supplier selection, consent/ad network setup, performance, and actual cart integration before any production rollout. The original horoscope reading content, tarot scripts and astronomy code remain intact.
